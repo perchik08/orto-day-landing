@@ -1,0 +1,108 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+  }
+
+  ::selection {
+    background-color: rgba(47, 128, 237, 0.18);
+    @apply text-foreground;
+  }
+
+  main section[id] {
+    scroll-margin-top: 96px;
+  }
+}
+
+@layer components {
+  .glass-island {
+    @apply backdrop-blur-xl;
+    border: 1px solid transparent;
+    background:
+      linear-gradient(rgba(255, 255, 255, 0.82), rgba(255, 255, 255, 0.82)) padding-box,
+      linear-gradient(
+        135deg,
+        rgba(31, 122, 109, 0.22),
+        rgba(47, 128, 237, 0.18),
+        rgba(242, 182, 109, 0.12)
+      )
+      border-box;
+    box-shadow:
+      0 8px 32px rgba(16, 42, 67, 0.08),
+      inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  }
+
+  .glass-island-scrolled {
+    background: rgba(255, 255, 255, 0.78);
+    border-color: rgba(47, 128, 237, 0.12);
+  }
+
+  .pill-badge {
+    @apply inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold;
+  }
+}
+
+@layer utilities {
+  .section-anchor {
+    scroll-margin-top: 96px;
+  }
+
+  .section-highlight {
+    transition:
+      box-shadow 0.4s ease,
+      background 0.4s ease;
+    box-shadow:
+      0 0 0 1px rgba(47, 128, 237, 0.2),
+      0 24px 80px rgba(31, 122, 109, 0.1);
+    background-image: radial-gradient(
+      circle at 50% 0%,
+      rgba(47, 128, 237, 0.08),
+      transparent 55%
+    );
+  }
+
+  .section-title-highlight {
+    transition: transform 0.45s ease, color 0.45s ease;
+    transform: translateY(-2px);
+    color: #1f7a6d;
+  }
+
+  .image-fallback {
+    background: linear-gradient(
+      135deg,
+      #eaf6ff 0%,
+      #f7f8f6 45%,
+      #fff4e6 100%
+    );
+  }
+}
